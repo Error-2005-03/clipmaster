@@ -1,0 +1,12 @@
+.venv/
+data/
+.env
+cookie.txt
+r
+__pycache__/
+*.pyc
+*.log
+error/
+.DS_Store
+Thumbs.db
+.claude/
