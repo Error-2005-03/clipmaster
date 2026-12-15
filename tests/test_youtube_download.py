@@ -119,4 +119,12 @@ def test_http_403_refreshes_session_and_resumes(fake_ydl, tmp_path):
     assert (tmp_path / "source.mp4").exists()
     dl_calls = [o for o in fake_ydl.calls if "format" in o]
     assert len(dl_calls) == 2
-    assert dl_calls[1]["extractor_args"]["youtube"]["player_client"] == ["web_safari", "tv", "web"]
+    assert "cookiefile" not in dl_calls[1]
+
+
+def test_reload_error_advances_to_fallback_client(fake_ydl, tmp_path):
+    fake_ydl.fail_download_once = yt_dlp.utils.DownloadError("ERROR: [youtube] x: The page needs to be reloaded.")
+    source.download("https://youtu.be/x", tmp_path, lambda *a: None)
+    assert (tmp_path / "source.mp4").exists()
+    dl_calls = [o for o in fake_ydl.calls if "format" in o]
+    assert len(dl_calls) == 2

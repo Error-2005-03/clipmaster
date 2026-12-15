@@ -178,11 +178,12 @@ def download(url: str, workdir: Path, progress: Progress) -> Source:
             "continuedl": True,
             "progress_hooks": [hook],
         }
+        nocookie = {k: v for k, v in opts.items() if k not in ("cookiefile", "cookiesfrombrowser")}
         attempts = [
             opts,
-            opts | {"extractor_args": {"youtube": {"player_client": ["web_safari", "tv", "web"]}}},
-            {k: v for k, v in opts.items() if k not in ("cookiefile", "cookiesfrombrowser")}
-            | {"extractor_args": {"youtube": {"player_client": ["android_vr", "tv"]}}},
+            nocookie,
+            opts | {"extractor_args": {"youtube": {"player_client": ["tv", "web_embedded"]}}},
+            nocookie | {"extractor_args": {"youtube": {"player_client": ["android_vr", "tv"]}}},
         ]
         last_err: Exception | None = None
         for idx, try_opts in enumerate(attempts):
@@ -194,9 +195,10 @@ def download(url: str, workdir: Path, progress: Progress) -> Source:
             except yt_dlp.utils.DownloadError as exc:
                 last_err = exc
                 low = str(exc).lower()
-                if ("403" not in low and "forbidden" not in low) or idx == len(attempts) - 1:
+                retryable = any(tok in low for tok in ("403", "forbidden", "reloaded", "unable to download video data"))
+                if not retryable or idx == len(attempts) - 1:
                     raise
-                progress(12, "YouTube CDN expired stream link (403) — refreshing & resuming…")
+                progress(12, "Refreshing YouTube stream session & resuming download…")
         if last_err is not None:
             raise last_err
 
