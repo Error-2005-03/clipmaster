@@ -168,11 +168,7 @@ class AutopilotBrain:
             )
 
     def start(self) -> None:
-        if (
-            os.environ.get("PYTEST_CURRENT_TEST")
-            or os.environ.get("CLIPMASTER_DISABLE_AUTOPILOT") == "1"
-            or os.environ.get("CLIPSMITH_DISABLE_AUTOPILOT") == "1"
-        ):
+        if os.environ.get("PYTEST_CURRENT_TEST") or os.environ.get("CLIPMASTER_DISABLE_AUTOPILOT") == "1":
             return
         ai_keys.set_alert_callback(lambda k, msg: self._notify_once(k, msg, cooldown_sec=3600))
         if tg_bot.is_configured():

@@ -50,7 +50,7 @@ app = FastAPI(title="CLIPMASTER", lifespan=_lifespan)
 
 _LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"} | {
     h.strip().lower()
-    for h in (os.environ.get("CLIPMASTER_ALLOWED_HOSTS") or os.environ.get("CLIPSMITH_ALLOWED_HOSTS") or "").split(",")
+    for h in os.environ.get("CLIPMASTER_ALLOWED_HOSTS", "").split(",")
     if h.strip()
 }
 

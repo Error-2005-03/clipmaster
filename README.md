@@ -50,8 +50,8 @@ Paste a YouTube link. CLIPMASTER finds the best 30–60 second moments, crops th
 2. **Viral Moment Picking & Scoring:** Picks the strongest hooks (`15–30s`, `30–60s`, `45–60s`, `60–90s`, or `5–7m` highlights), scores retention potential, and drafts titles, hooks, descriptions, and hashtags (supports English + Hindi Devanagari fonts).
 3. **5 Smart Framing Modes:** `Auto`, `Fill (speaker tracking)`, `Fit (blurred backdrop)`, `Split (facecam + gameplay)`, and `Podcast (two speakers stacked)`.
 4. **7+ Animated Caption Styles + Effects:** Live UI preview cards (`Bold Yellow`, `Comic`, `Impact`, `Tall`, `Build-up`, etc.) with one-click **Keyword Highlight**, **Auto Emoji**, **Hook banner**, and **Pause / "uh" filler removal**.
-5. **In-App Clip Editor & 24×7 Autopilot:** Fine-tune start/end timestamps or caption text without re-downloading, run scheduled **24×7 Autopilot** via **Telegram Bot**, or post/schedule directly to YouTube in 1 click.
-5. **Exports** MP4s you can download, or post and schedule straight to YouTube.
+5. **In-App Clip Editor & Re-cut:** Fine-tune start/end timestamps, title, or caption text inside the app and re-render instantaneously without re-downloading.
+6. **One-Click YouTube Scheduling & 24×7 Autopilot:** Export MP4s/ZIPs, schedule Shorts straight to YouTube, or automate daily clipping + notifications with the built-in **Telegram Bot**.
 
 ## Install
 
@@ -93,12 +93,19 @@ Then open **http://127.0.0.1:9000**, paste a YouTube link (or drop in a video fi
 
 ## Using it
 
-- **Clip settings:** pick the number of clips, the clip length and the aspect ratio (9:16, 1:1 or 16:9). Choose a caption style (each one shows a live preview; besides the original three there are Comic, Impact, Tall and a "Build-up" style where words appear one by one as they are spoken) and framing, and switch the opening hook text and pause/"uh" removal on or off.
-- **Focus (optional):** describe what the clips should be about, or limit them to part of the video with **From** and **To** (like `12:30`).
-- **Progress:** each video shows three steps (get the video, pick the best moments, cut and caption) with what's happening right now. Finished clips appear while the rest are still rendering.
-- **Your clips:** each clip shows its rank, length, score, the hook it opens with and why it was picked. **Download** it, **Post to YouTube**, or open the **⋯** menu to copy the caption, post again or delete the clip. Fold any clip into one line with the arrow; posted clips fold by themselves. Older videos start folded too.
+- **Discover or Paste:** Paste any YouTube URL, upload a local file (`MP4`, `MOV`, `MKV`, `WebM`), or enter a niche topic and click **Find 5 picks** to discover recent trending videos/streams.
+- **Clip settings:** Pick number of clips (`3/5/8/10`), clip length (`15–30s`, `30–60s`, `45–60s`, `60–90s`, or `5–7m` highlights), aspect ratio (`9:16`, `1:1`, `16:9`), caption style (live preview + keyword highlights + auto-emoji), and framing (`Auto`, `Fill`, `Fit`, `Split`, `Podcast`).
+- **Focus (optional):** Describe what moments to extract, or restrict the time window with **From** and **To** (e.g. `12:30`).
+- **Edit & Export:** Click **Download**, **Edit** (adjust start/end/captions/title), **Post to YouTube**, or open **⋯** to copy captions or delete a clip. Use **Download all** for a ZIP bundle.
 
 The page works with a keyboard and a screen reader: every control has a label and a visible focus ring, and progress and upload changes are announced.
+
+## 24×7 Autopilot & Telegram Bot (optional)
+
+CLIPMASTER can monitor topics/channels automatically and post or send clips to your Telegram:
+1. Copy `.env.example` to `.env` (already done by `setup.bat` / `./setup.sh`).
+2. Set `AUTOPILOT_ENABLED=true`, `AUTOPILOT_DAILY_HOUR_IST=9`, `AUTOPILOT_TOPICS=...`, `AUTOPILOT_CHANNELS=...`.
+3. Add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` (restricted strictly to your chat ID) to control CLIPMASTER via `/status`, `/run`, `/pause`, `/resume`, `/help`.
 
 ## How long it takes
 
@@ -115,7 +122,7 @@ Set this in `.env` (copy it from `.env.example`):
 | Option | Cost | Speed | Setting |
 |---|---|---|---|
 | **Local Qwen** (default) | Free | Slow on CPU | `AI_PROVIDER=ollama` |
-| Google Gemini | Free tier | Fast | `AI_PROVIDER=gemini` + `GEMINI_API_KEY` |
+| Google Gemini | Free tier | Fast | `AI_PROVIDER=gemini` + `GEMINI_API_KEY` (supports `GEMINI_API_KEY_1`…`_10` auto-rotation) |
 | Anthropic Claude | Paid | Fast | `AI_PROVIDER=claude` + `ANTHROPIC_API_KEY` |
 | None | Free | Fastest | `AI_PROVIDER=none` (basic scoring by rules) |
 
@@ -140,7 +147,14 @@ On a machine with more RAM or a GPU, try a bigger local model for better picks, 
 - [x] Multi-key Gemini failover & Hindi Devanagari font rendering
 - [ ] Brand template (logo, fonts, colours)
 
-Contributions are welcome! **Designers especially:** UI/UX ideas are wanted, see [issue #24](https://github.com/AbdulSamad94/clipsmith/issues/24). See [CONTRIBUTING.md](CONTRIBUTING.md) and the [`good first issue`](https://github.com/AbdulSamad94/clipsmith/labels/good%20first%20issue) label. If CLIPMASTER saves you money, a ⭐ helps other people find it.
+## Running Tests
+
+```
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
+Contributions are welcome! Open an issue or pull request on [Error-2005-03/clipmaster](https://github.com/Error-2005-03/clipmaster/issues) and see [CONTRIBUTING.md](CONTRIBUTING.md). If CLIPMASTER saves you time, a ⭐ helps other people find it.
 
 ## Use responsibly
 

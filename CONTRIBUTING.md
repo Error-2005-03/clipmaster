@@ -21,7 +21,7 @@ Thanks for helping. Bug reports, ideas and pull requests are all welcome.
 
 ## Good places to start
 
-Look for issues labelled [`good first issue`](https://github.com/AbdulSamad94/clipsmith/labels/good%20first%20issue). Items on the README roadmap are fair game too; comment on the issue first so two people don't build the same thing.
+Look for issues labelled [`good first issue`](https://github.com/Error-2005-03/clipmaster/labels/good%20first%20issue) or open a feature request in the **Error-2005-03/clipmaster** repository. Items on the README roadmap are fair game too; comment on the issue first so two people don't build the same thing.
 
 ## UI and design changes
 
