@@ -114,7 +114,7 @@ def test_auth_url_asks_for_offline_access_with_pkce(yt_env):
     assert url.startswith("https://accounts.google.com/")
     assert q["client_id"] == ["cid.apps.googleusercontent.com"]
     assert q["redirect_uri"] == ["http://127.0.0.1:9000/"]
-    assert q["access_type"] == ["offline"] and q["prompt"] == ["consent"]
+    assert q["access_type"] == ["offline"] and q["prompt"] == ["select_account consent"]
     assert q["code_challenge_method"] == ["S256"] and q["code_challenge"][0]
     assert set(q["scope"][0].split()) == set(youtube.SCOPES)
     assert q["state"][0] in youtube._pending

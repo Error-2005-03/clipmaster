@@ -140,10 +140,11 @@ def test_ui_offers_podcast_layout():
 def _fake_render(monkeypatch, frames, size=(1920, 1080)):
     calls = []
     monkeypatch.setattr(render, "_probe_size", lambda v: size)
+    monkeypatch.setattr(render, "_audio_tracks", lambda v: 1)
     monkeypatch.setattr(render, "detect_faces", lambda *a, **k: frames)
 
     class P:
-        returncode, stderr = 0, ""
+        returncode, stdout, stderr = 0, "", ""
 
     monkeypatch.setattr(render.subprocess, "run", lambda cmd, **k: calls.append(cmd) or P())
     return calls
@@ -158,7 +159,7 @@ def test_render_uses_podcast_stack_when_two_faces(monkeypatch, tmp_path):
 
 
 def test_render_podcast_falls_back_to_tracking_with_one_face(monkeypatch, tmp_path):
-    frames = [(i / 3, [(0.4, 0.4, 0.2, 0.3)]) for i in range(30)]
+    frames = [(i / 3, [(0.4, 0.4, 0.25, 0.3)]) for i in range(30)]
     calls = _fake_render(monkeypatch, frames)
     info = render.render_clip(tmp_path / "v.mp4", [], 0, 10, tmp_path, "c", layout="podcast")
     assert info["layout"] == "fill"

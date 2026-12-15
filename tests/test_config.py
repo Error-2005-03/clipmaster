@@ -2,7 +2,11 @@ import pytest
 
 from app import config
 
-KEYS = ("AI_PROVIDER", "GEMINI_API_KEY", "GOOGLE_API_KEY", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")
+KEYS = (
+    "AI_PROVIDER", "GEMINI_API_KEY", "GEMINI_API_KEYS", "GOOGLE_API_KEY",
+    "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN",
+    *(f"GEMINI_API_KEY_{i}" for i in range(1, 11)),
+)
 
 
 @pytest.fixture
