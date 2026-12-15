@@ -174,9 +174,10 @@ def test_pipeline_passes_the_trim_plan_to_the_renderer(monkeypatch, tmp_path, en
     seen = _fake_pipeline(monkeypatch, tmp_path)
     monkeypatch.setattr(main, "_jobs", {})
     req = main.JobRequest(url="https://youtu.be/x", trim_pauses=enabled)
-    job = main._new_job(req, "00000000aa")
+    jid = "00000000aa" if enabled else "00000000ab"
+    job = main._new_job(req, jid)
     main._run(job["id"], req)
-    done = main._jobs["00000000aa"]
+    done = main._jobs[jid]
     assert done["status"] == "done", done.get("error")
     assert (seen.get("keep") is not None) is enabled
     assert done["clips"][0]["length"] == (30.5 if enabled else 40.0)  # the real, trimmed length

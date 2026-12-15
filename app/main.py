@@ -127,12 +127,24 @@ def _job_dir(job_id: str) -> Path:
     return Path(path)
 
 
+def _atomic_write_text(target: Path, text: str) -> None:
+    """Write text atomically via a temporary file, retrying transient Windows file locks."""
+    tmp = target.with_name(f"{target.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    tmp.write_text(text, encoding="utf-8")
+    for attempt in range(10):
+        try:
+            tmp.replace(target)
+            return
+        except PermissionError:
+            if attempt == 9:
+                raise
+            time.sleep(0.02 * (attempt + 1))
+
+
 def _save(job: dict) -> None:
     d = _job_dir(job["id"])
     d.mkdir(parents=True, exist_ok=True)
-    tmp = d / "job.json.tmp"
-    tmp.write_text(json.dumps(job, ensure_ascii=False, indent=1), encoding="utf-8")
-    tmp.replace(d / "job.json")
+    _atomic_write_text(d / "job.json", json.dumps(job, ensure_ascii=False, indent=1))
 
 
 def _update(job_id: str, **fields) -> None:
@@ -221,9 +233,10 @@ def _render_bounds(
 
 
 def _save_picks(workdir: Path, clips: list[selector.Clip]) -> None:
-    tmp = workdir / "picks.json.tmp"
-    tmp.write_text(json.dumps([asdict(c) for c in clips], ensure_ascii=False), encoding="utf-8")
-    tmp.replace(workdir / "picks.json")
+    _atomic_write_text(
+        workdir / "picks.json",
+        json.dumps([asdict(c) for c in clips], ensure_ascii=False),
+    )
 
 
 def _load_picks(workdir: Path) -> list[selector.Clip] | None:
