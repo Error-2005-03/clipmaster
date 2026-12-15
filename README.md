@@ -1,6 +1,6 @@
 # CLIPMASTER
 
-**A free, open-source alternative to OpusClip. Turn one long YouTube video into a batch of ready-to-post Shorts, on your own laptop.**
+**Built & Maintained by [Error-2005-03](https://github.com/Error-2005-03) — A free, open-source alternative to OpusClip. Turn long YouTube videos, livestreams, or local files into viral, captioned vertical Shorts and highlight clips on your own computer.**
 
 [![tests](https://github.com/Error-2005-03/clipmaster/actions/workflows/tests.yml/badge.svg)](https://github.com/Error-2005-03/clipmaster/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -18,7 +18,14 @@ Paste a YouTube link. CLIPMASTER finds the best 30–60 second moments, crops th
 
 > Not affiliated with OpusClip. "OpusClip" is mentioned only to describe what this project is an alternative to.
 
-![CLIPMASTER screenshot](docs/ss.png)
+![CLIPMASTER all-features desktop screenshot](docs/ss.png)
+
+<details>
+<summary>Mobile UI screenshot</summary>
+
+![CLIPMASTER mobile screenshot](docs/ss-mobile.png)
+
+</details>
 
 ## CLIPMASTER vs OpusClip
 
@@ -39,10 +46,11 @@ Paste a YouTube link. CLIPMASTER finds the best 30–60 second moments, crops th
 
 ## What it does
 
-1. **Downloads** the video and YouTube's captions (or transcribes the audio with Whisper if there are none).
-2. **Picks the moments** that open strong, stand on their own and end on a complete thought, and gives each a viral score, a title, an on-screen hook, a caption and hashtags.
-3. **Reframes** to 9:16, following the speaker's face. Wide shots get the full frame over a blurred background instead. **Podcast** framing stacks two side-by-side speakers top and bottom, each cropped around their face; with only one face it falls back to following the speaker, sticking with one person instead of flipping between similar faces.
-4. **Captions** every word as it's spoken, in one of three styles.
+1. **AI Topic Discovery & Video Download:** Paste a link, drop a local video (`MP4/MOV/MKV/WebM`), or type a topic to let AI discover the best trending videos/streams from the past 7 days (`Find 5 picks`). Transcribes automatically via YouTube captions or local `faster-whisper`.
+2. **Viral Moment Picking & Scoring:** Picks the strongest hooks (`15–30s`, `30–60s`, `45–60s`, `60–90s`, or `5–7m` highlights), scores retention potential, and drafts titles, hooks, descriptions, and hashtags (supports English + Hindi Devanagari fonts).
+3. **5 Smart Framing Modes:** `Auto`, `Fill (speaker tracking)`, `Fit (blurred backdrop)`, `Split (facecam + gameplay)`, and `Podcast (two speakers stacked)`.
+4. **7+ Animated Caption Styles + Effects:** Live UI preview cards (`Bold Yellow`, `Comic`, `Impact`, `Tall`, `Build-up`, etc.) with one-click **Keyword Highlight**, **Auto Emoji**, **Hook banner**, and **Pause / "uh" filler removal**.
+5. **In-App Clip Editor & 24×7 Autopilot:** Fine-tune start/end timestamps or caption text without re-downloading, run scheduled **24×7 Autopilot** via **Telegram Bot**, or post/schedule directly to YouTube in 1 click.
 5. **Exports** MP4s you can download, or post and schedule straight to YouTube.
 
 ## Install
@@ -127,6 +135,9 @@ On a machine with more RAM or a GPU, try a bigger local model for better picks, 
 - [x] Post and schedule directly to YouTube
 - [x] Edit clip start/end and caption text before export
 - [x] Keyword and emoji highlights in captions
+- [x] AI topic video discovery & 5–7 min highlight mode
+- [x] 24×7 Autopilot + Telegram Bot controller
+- [x] Multi-key Gemini failover & Hindi Devanagari font rendering
 - [ ] Brand template (logo, fonts, colours)
 
 Contributions are welcome! **Designers especially:** UI/UX ideas are wanted, see [issue #24](https://github.com/AbdulSamad94/clipsmith/issues/24). See [CONTRIBUTING.md](CONTRIBUTING.md) and the [`good first issue`](https://github.com/AbdulSamad94/clipsmith/labels/good%20first%20issue) label. If CLIPMASTER saves you money, a ⭐ helps other people find it.
