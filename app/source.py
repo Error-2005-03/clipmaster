@@ -173,10 +173,32 @@ def download(url: str, workdir: Path, progress: Progress) -> Source:
             "merge_output_format": "mp4",
             "outtmpl": str(workdir / "source.%(ext)s"),
             "retries": 5,
+            "fragment_retries": 10,
+            "http_chunk_size": 10 * 1024 * 1024,
+            "continuedl": True,
             "progress_hooks": [hook],
         }
-        with yt_dlp.YoutubeDL(opts) as ydl:
-            ydl.download([url])
+        attempts = [
+            opts,
+            opts | {"extractor_args": {"youtube": {"player_client": ["web_safari", "tv", "web"]}}},
+            {k: v for k, v in opts.items() if k not in ("cookiefile", "cookiesfrombrowser")}
+            | {"extractor_args": {"youtube": {"player_client": ["android_vr", "tv"]}}},
+        ]
+        last_err: Exception | None = None
+        for idx, try_opts in enumerate(attempts):
+            try:
+                with yt_dlp.YoutubeDL(try_opts) as ydl:
+                    ydl.download([url])
+                last_err = None
+                break
+            except yt_dlp.utils.DownloadError as exc:
+                last_err = exc
+                low = str(exc).lower()
+                if ("403" not in low and "forbidden" not in low) or idx == len(attempts) - 1:
+                    raise
+                progress(12, "YouTube CDN expired stream link (403) — refreshing & resuming…")
+        if last_err is not None:
+            raise last_err
 
         video_path = _find_downloaded_video(workdir)
         if video_path is None:

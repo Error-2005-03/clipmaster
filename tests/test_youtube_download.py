@@ -21,6 +21,7 @@ class FakeYDL:
 
     calls: list[dict] = []
     fail_subtitles: Exception | None = None
+    fail_download_once: Exception | None = None
 
     def __init__(self, opts):
         self.opts = opts
@@ -44,6 +45,9 @@ class FakeYDL:
                 with open(f"{out}{lang}.json3", "w", encoding="utf-8") as f:
                     json.dump(CAPTIONS, f)
         if not self.opts.get("skip_download"):
+            if FakeYDL.fail_download_once:
+                err, FakeYDL.fail_download_once = FakeYDL.fail_download_once, None
+                raise err
             with open(f"{out}mp4", "wb") as f:
                 f.write(b"video")
 
@@ -52,6 +56,7 @@ class FakeYDL:
 def fake_ydl(monkeypatch):
     FakeYDL.calls = []
     FakeYDL.fail_subtitles = None
+    FakeYDL.fail_download_once = None
     monkeypatch.setattr(source.yt_dlp, "YoutubeDL", FakeYDL)
     whisper_calls = []
 
@@ -106,3 +111,12 @@ def test_friendly_error(raw, expected):
     msg = main.friendly_error(RuntimeError(raw))
     assert expected in msg
     assert "\x1b" not in msg and "[0;31m" not in msg and not msg.startswith("ERROR")
+
+
+def test_http_403_refreshes_session_and_resumes(fake_ydl, tmp_path):
+    fake_ydl.fail_download_once = yt_dlp.utils.DownloadError("ERROR: unable to download video data: HTTP Error 403: Forbidden")
+    src = source.download("https://youtu.be/x", tmp_path, lambda *a: None)
+    assert (tmp_path / "source.mp4").exists()
+    dl_calls = [o for o in fake_ydl.calls if "format" in o]
+    assert len(dl_calls) == 2
+    assert dl_calls[1]["extractor_args"]["youtube"]["player_client"] == ["web_safari", "tv", "web"]
